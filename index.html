@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="ru"><head>
+<script>(function(){function fmt(a){if(a instanceof Error)return a.message;if(typeof a==="object"&&a!==null){try{return JSON.stringify(a)}catch(e){return String(a)}}return String(a)}function send(t,m,l){try{parent.postMessage({__stc:1,type:t,msg:m,line:l},"*")}catch(e){}}["log","info","warn","error"].forEach(function(m){var o=console[m];console[m]=function(){send(m,Array.prototype.map.call(arguments,fmt).join(" "));if(o)o.apply(console,arguments)}});window.addEventListener("error",function(e){send("error",e.message,e.lineno)});window.addEventListener("unhandledrejection",function(e){send("error","Promise: "+fmt(e.reason))});})();</script>
+<script>(function(){function fmt(a){if(a instanceof Error)return a.message;if(typeof a==="object"&&a!==null){try{return JSON.stringify(a)}catch(e){return String(a)}}return String(a)}function send(t,m,l){try{parent.postMessage({__stc:1,type:t,msg:m,line:l},"*")}catch(e){}}["log","info","warn","error"].forEach(function(m){var o=console[m];console[m]=function(){send(m,Array.prototype.map.call(arguments,fmt).join(" "));if(o)o.apply(console,arguments)}});window.addEventListener("error",function(e){send("error",e.message,e.lineno)});window.addEventListener("unhandledrejection",function(e){send("error","Promise: "+fmt(e.reason))});})();</script>
+<script>(function(){function fmt(a){if(a instanceof Error)return a.message;if(typeof a==="object"&&a!==null){try{return JSON.stringify(a)}catch(e){return String(a)}}return String(a)}function send(t,m,l){try{parent.postMessage({__stc:1,type:t,msg:m,line:l},"*")}catch(e){}}["log","info","warn","error"].forEach(function(m){var o=console[m];console[m]=function(){send(m,Array.prototype.map.call(arguments,fmt).join(" "));if(o)o.apply(console,arguments)}});window.addEventListener("error",function(e){send("error",e.message,e.lineno)});window.addEventListener("unhandledrejection",function(e){send("error","Promise: "+fmt(e.reason))});})();</script>
+<script>(function(){function fmt(a){if(a instanceof Error)return a.message;if(typeof a==="object"&&a!==null){try{return JSON.stringify(a)}catch(e){return String(a)}}return String(a)}function send(t,m,l){try{parent.postMessage({__stc:1,type:t,msg:m,line:l},"*")}catch(e){}}["log","info","warn","error"].forEach(function(m){var o=console[m];console[m]=function(){send(m,Array.prototype.map.call(arguments,fmt).join(" "));if(o)o.apply(console,arguments)}});window.addEventListener("error",function(e){send("error",e.message,e.lineno)});window.addEventListener("unhandledrejection",function(e){send("error","Promise: "+fmt(e.reason))});})();</script>
+<script>(function(){function fmt(a){if(a instanceof Error)return a.message;if(typeof a==="object"&&a!==null){try{return JSON.stringify(a)}catch(e){return String(a)}}return String(a)}function send(t,m,l){try{parent.postMessage({__stc:1,type:t,msg:m,line:l},"*")}catch(e){}}["log","info","warn","error"].forEach(function(m){var o=console[m];console[m]=function(){send(m,Array.prototype.map.call(arguments,fmt).join(" "));if(o)o.apply(console,arguments)}});window.addEventListener("error",function(e){send("error",e.message,e.lineno)});window.addEventListener("unhandledrejection",function(e){send("error","Promise: "+fmt(e.reason))});})();</script>
+<script>(function(){function fmt(a){if(a instanceof Error)return a.message;if(typeof a==="object"&&a!==null){try{return JSON.stringify(a)}catch(e){return String(a)}}return String(a)}function send(t,m,l){try{parent.postMessage({__stc:1,type:t,msg:m,line:l},"*")}catch(e){}}["log","info","warn","error"].forEach(function(m){var o=console[m];console[m]=function(){send(m,Array.prototype.map.call(arguments,fmt).join(" "));if(o)o.apply(console,arguments)}});window.addEventListener("error",function(e){send("error",e.message,e.lineno)});window.addEventListener("unhandledrejection",function(e){send("error","Promise: "+fmt(e.reason))});})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Зимняя овечка</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#edf5f8;color:#314c5b;font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:20px}
+main{width:min(900px,100%)}h1{text-align:center;font-size:clamp(28px,5vw,44px);margin:0 0 8px}.sub{text-align:center;color:#718997;margin:0 0 22px}
+.stats{display:flex;justify-content:space-between;margin:0 4px 10px}.stats small{display:block;color:#718997;letter-spacing:.08em}.stats strong{font-size:27px}
+.scene{position:relative;overflow:hidden;border-radius:20px;box-shadow:0 12px 35px #506b7a24;background:#dceef6}canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: manipulation;
+  background: linear-gradient(
+    to bottom,
+    #0095FF 0%,
+    #44B4FF 68%,
+    #89D4FF 100%
+  );
+}
+.star-counter {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px 10px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #314c5b;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;background:#e8f5f8dd}.emoji{font-size:64px}.overlay h2{margin:0;font-size:30px}.overlay p{line-height:1.5;color:#536e7b;margin:8px 0 18px}
+button{border:0;border-radius:999px;padding:12px 25px;background:#34586b;color:white;font-size:15px;font-weight:700;cursor:pointer}button:active{transform:scale(.97)}.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;color:#718997;font-size:14px}.jump{background:#668da2}
+@media(max-width:520px) {
+  body {
+    padding: 12px;
+  }
+
+  canvas {
+  height: min(72vw, 290px);
+  min-height: 220px;
+}
+
+  .controls {
+    font-size: 12px;
+  }
+
+  .overlay h2 {
+    font-size: 24px;
+  }
+
+  .emoji {
+    font-size: 48px;
+  }
+}
+</style></head><body><main>
+<h1>Зимняя овечка! ❄️</h1><p class="sub">Прыгай через сугробы и собирай звёздочки</p>
+<div class="stats">
+  <div>
+    <small>СЧЁТ</small>
+    <strong id="score">0</strong>
+  </div>
+  <div style="text-align:right">
+    <small>РЕКОРД НА ЭТОМ УСТРОЙСТВЕ</small>
+    <strong id="best">0</strong>
+  </div>
+</div>
+<div class="scene"><canvas id="game" width="800" height="360" aria-label="Овечка бежит по зимнему пейзажу и перепрыгивает снежные сугробы"></canvas>
+<div class="overlay" id="overlay"><div class="emoji" id="emoji">❄️</div><h2 id="heading">Зимняя овечка!</h2><p id="description">На пути снежные сугробы!<br>Помоги овечке перепрыгивать их<br>и собирать снежинки.</p><button id="start">Начать игру</button></div> <div class="star-counter">
+<strong id="collected">0</strong>
+<span aria-hidden="true">⭐</span>
+</div></div>
+<div class="controls"><span>Пробел / ↑ / клик — прыжок</span><button class="jump" id="jump">ПРЫЖОК ↑</button></div>
+</main><script>
+(()=>{const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d'),overlay=document.querySelector('#overlay');
+const scoreEl = document.querySelector('#score');
+const bestEl = document.querySelector('#best');
+const collectedEl = document.querySelector('#collected');
+const sheepImage = new Image();
+const housesImages = [];
+for (let i = 1; i <= 4; i++) {
+  const img = new Image();
+  img.src = `house${i}.png`;
+  housesImages.push(img);
+}
+// Загружаем изображения деревьев
+const treeImages = [];
+
+for (let i = 1; i <= 7; i++) {
+  const img = new Image();
+  img.src = `three${i}.png`;
+  treeImages.push(img);
+}
+sheepImage.src = 'sheep.png';
+let collected = 0;const W=800,H=360,ground=300;
+// Настройка высокого разрешения Canvas
+function setupCanvas() {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+
+  canvas.width = Math.round(rect.width * dpr);
+  canvas.height = Math.round(rect.height * dpr);
+
+  const scale = canvas.width / W;
+  const offsetY = canvas.height - H * scale;
+
+  ctx.setTransform(
+    scale, 0,
+    0, scale,
+    0, offsetY
+  );
+}
+let running=false,dead=false,score=0,best=+(localStorage.getItem('winter-sheep-best')||0),frame=0,speed=5,obstacles=[],flakes=[],snowflakes=[],raf=0;
+let fps = 0;
+let fpsFrames = 0;
+let fpsLast = performance.now();
+const moon = new Image();
+moon.src = 'moon.png';
+const starImage = new Image();
+starImage.src = 'star1.png';
+
+const skyTexts = [];
+
+for (let i = 1; i <= 10; i++) {
+  const img = new Image();
+  img.src = `text${i}.png`;
+  skyTexts.push(img);
+}
+
+// Надписи на небе
+let skyTextItems = [];
+let skyTextOrder = [];
+let skyTextOrderIndex = 0;
+let lastSkyTextIndex = -1;
+
+// Перемешиваем порядок PNG
+function shuffleSkyTextOrder() {
+  skyTextOrder = skyTexts.map((_, i) => i);
+
+  for (let i = skyTextOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [skyTextOrder[i], skyTextOrder[j]] =
+      [skyTextOrder[j], skyTextOrder[i]];
+  }
+
+  // Не допускаем одинаковые надписи
+  // на границе двух циклов
+  if (
+    skyTextOrder.length > 1 &&
+    skyTextOrder[0] === lastSkyTextIndex
+  ) {
+    [skyTextOrder[0], skyTextOrder[1]] =
+      [skyTextOrder[1], skyTextOrder[0]];
+  }
+
+  skyTextOrderIndex = 0;
+}
+
+// Получаем следующую PNG
+function getNextSkyTextIndex() {
+  if (skyTextOrderIndex >= skyTextOrder.length) {
+    shuffleSkyTextOrder();
+  }
+
+  const index = skyTextOrder[skyTextOrderIndex++];
+  lastSkyTextIndex = index;
+
+  return index;
+}
+
+// Создаём отдельную надпись
+function makeSkyTextItem(x) {
+  return {
+    img: skyTexts[getNextSkyTextIndex()],
+    x: x,
+    y: 15 + Math.random() * 65,
+    width: 140 + Math.random() * 45
+  };
+}
+
+// Подготавливаем надписи при запуске игры
+function resetSkyTexts() {
+  lastSkyTextIndex = -1;
+  shuffleSkyTextOrder();
+
+  skyTextItems = [
+    makeSkyTextItem(40),
+    makeSkyTextItem(360),
+    makeSkyTextItem(680)
+  ];
+}
+
+let hillOffset = 0;
+let moonOffset = 0;
+let starOffset = 0;
+
+
+// Создаём случайное расположение звёзд
+function makeSkyStars() {
+  return Array.from({ length: 32 }, () => ({
+    x: Math.random() * W,
+    y: 12 + Math.random() * 95,
+    size: 2 + Math.random() * 3,
+    alpha: 0.55 + Math.random() * 0.45
+  }));
+}
+
+let skyStars = makeSkyStars();
+// Создаём редкие звёзды второго типа
+function makeSkyStars2() {
+  return Array.from({ length: 8 }, () => ({
+    x: Math.random() * W,
+    y: 12 + Math.random() * 95,
+    size: 7 + Math.random() * 9,
+    alpha: 0.55 + Math.random() * 0.45
+  }));
+}
+
+let skyStars2 = makeSkyStars2();
+function chooseSkyText() {
+  let index;
+
+  do {
+    index = Math.floor(Math.random() * skyTexts.length);
+  } while (index === previousSkyTextIndex && skyTexts.length > 1);
+
+  previousSkyTextIndex = index;
+  currentSkyText = skyTexts[index];
+}
+// Туман на фоне
+const fog = new Image();
+fog.src = 'fog.png';
+// Загружаем изображения сугробов
+const snowImages = ['snow1.png', 'snow2.png', 'snow3.png'].map(src => {
+  const img = new Image();
+  img.src = src;
+  return img;
+});
+bestEl.textContent=best;const sheep={x:100,y:ground-112,vy:0,w:88,h:112,onGround:true};
+function rr(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+
+function drawSheep() {
+  ctx.save();
+
+  // Лёгкое покачивание при беге
+  const bob = sheep.onGround && running
+    ? Math.sin(frame * 0.34) * 2
+    : 0;
+
+  ctx.translate(sheep.x, sheep.y + bob);
+
+  // Определяем положение ножек
+  const jumping = !sheep.onGround;
+  const phase = frame * 0.5;
+
+  let frontAngle, backAngle;
+  let frontKnee, backKnee;
+
+  if (jumping) {
+    // Ножки поджимаются во время прыжка
+    frontAngle = sheep.vy < 0 ? -0.65 : 0.2;
+    backAngle = sheep.vy < 0 ? 0.65 : -0.2;
+    frontKnee = 0.9;
+    backKnee = -0.7;
+  } else {
+    // Ножки попеременно двигаются при беге
+   frontAngle = -Math.sin(phase) * 0.45;
+backAngle = -Math.sin(phase + Math.PI) * 0.45;
+
+frontKnee = Math.max(0, Math.sin(phase + 1)) * 0.55;
+backKnee = Math.max(0, Math.sin(phase + Math.PI + 1)) * 0.55;
+  }
+
+  // Рисование одной ножки с двумя суставами
+  function leg(px, upperAngle, kneeAngle) {
+    ctx.save();
+    ctx.translate(px, 83);
+    ctx.rotate(upperAngle);
+
+    ctx.strokeStyle = "#292929";
+    ctx.lineWidth = 6;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    // Верхняя часть
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(1, 20);
+    ctx.stroke();
+
+    // Коленный сустав
+    ctx.translate(1, 20);
+    ctx.rotate(kneeAngle);
+
+    // Нижняя часть
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(2, 20);
+    ctx.stroke();
+
+
+    ctx.restore();
+  }
+
+  // Задние ножки
+  leg(23, backAngle, backKnee);
+  leg(39, -backAngle, -backKnee);
+
+  // Передние ножки
+  leg(57, frontAngle, frontKnee);
+  leg(69, -frontAngle, -frontKnee);
+
+  // Основная часть овечки из PNG
+if (sheepImage.complete && sheepImage.naturalWidth > 0) {
+  ctx.drawImage(sheepImage, 5, 20, 88, 83);
+}
+
+ctx.restore();
+}
+function getHillY(targetX) {
+  const curves = [
+    [[0,205],[55,205],[65,155],[145,155]],
+    [[145,155],[205,155],[220,195],[275,195]],
+    [[275,195],[340,195],[355,110],[440,110]],
+    [[440,110],[505,110],[520,175],[575,175]],
+    [[575,175],[655,175],[680,205],[800,205]]
+  ];
+
+  for (const [p0,p1,p2,p3] of curves) {
+    if (targetX < p0[0] || targetX > p3[0]) continue;
+
+    let min = 0, max = 1;
+
+    for (let i = 0; i < 24; i++) {
+      const t = (min + max) / 2;
+      const u = 1 - t;
+
+      const x =
+        u*u*u*p0[0] +
+        3*u*u*t*p1[0] +
+        3*u*t*t*p2[0] +
+        t*t*t*p3[0];
+
+      if (x < targetX) min = t;
+      else max = t;
+    }
+
+    const t = (min + max) / 2;
+    const u = 1 - t;
+
+    return (
+      u*u*u*p0[1] +
+      3*u*u*t*p1[1] +
+      3*u*t*t*p2[1] +
+      t*t*t*p3[1]
+    );
+  }
+
+  return 205;
+}
+function drawTrees() {
+  ctx.save();
+
+  const offset = hillOffset % 800;
+
+  // Расположение деревьев на холмах
+  const trees = [
+  { img: 0, x: 30, w: 21 },
+  { img: 1, x: 190, w: 20 },
+  { img: 2, x: 245, w: 18 },
+  { img: 3, x: 365, w: 22 },
+  { img: 4, x: 525, w: 23 },
+  { img: 5, x: 590, w: 19 },
+  { img: 6, x: 750, w: 21 }
+];
+  for (let i = -1; i < 2; i++) {
+    const x = i * 800 - offset;
+
+    trees.forEach(tree => {
+      const img = treeImages[tree.img];
+
+      if (img.complete && img.naturalWidth > 0) {
+
+        // Сохраняем пропорции оригинального PNG
+        const w = tree.w;
+        const h = w * img.naturalHeight / img.naturalWidth;
+
+        // Определяем высоту холма под деревом
+        const hillY = getHillY(
+          tree.x + w / 2
+        );
+
+        // Немного погружаем основание в холм
+        const insideHill = 60;
+
+        ctx.drawImage(
+          img,
+          x + tree.x,
+          hillY - h + insideHill,
+          w,
+          h
+        );
+      }
+    });
+  }
+
+  ctx.restore();
+}
+function drawHouses() {
+  ctx.save();
+
+  const offset = hillOffset % 800;
+  const insideHill = 30;
+const houses = [
+  { img: 0, x: 105, w: 55, h: 55 },
+  { img: 1, x: 285, w: 65, h: 65 },
+  { img: 2, x: 455, w: 60, h: 60 },
+  { img: 3, x: 650, w: 50, h: 50 }
+];
+
+  for (let i = -1; i < 2; i++) {
+    const x = i * 800 - offset;
+
+    houses.forEach(house => {
+      const img = housesImages[house.img];
+
+      if (img.complete && img.naturalWidth > 0) {
+        const hillY = getHillY(
+          house.x + house.w / 2
+        );
+
+        ctx.drawImage(
+          img,
+          x + house.x,
+          hillY - house.h + insideHill,
+          house.w,
+          house.h
+        );
+      }
+    });
+  }
+
+  ctx.restore();
+}
+function makeSnow(){return Array.from({length:65},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.2,v:.5+Math.random()*1.1,drift:(Math.random()-.5)*.45}))}
+function drawStar(x, y) {
+  const outerRadius = 10;
+  const innerRadius = 5;
+
+  ctx.save();
+  ctx.translate(x, y);
+
+  // Свечение
+  ctx.shadowColor = '#FFD52A';
+  ctx.shadowBlur = 18;
+
+  ctx.fillStyle = '#FFD52A';
+  ctx.beginPath();
+
+  for (let i = 0; i < 10; i++) {
+    const angle = -Math.PI / 2 + i * Math.PI / 5;
+    const radius = i % 2 === 0 ? outerRadius : innerRadius;
+
+    const px = Math.cos(angle) * radius;
+    const py = Math.sin(angle) * radius;
+
+    if (i === 0) {
+      ctx.moveTo(px, py);
+    } else {
+      ctx.lineTo(px, py);
+    }
+  }
+
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+// Отрисовка звёздного неба
+function drawSkyStars() {
+  if (!starImage.complete || starImage.naturalWidth === 0) return;
+
+  skyStars.forEach(star => {
+    const x = star.x - starOffset;
+
+    ctx.save();
+    ctx.globalAlpha = star.alpha;
+
+    ctx.drawImage(
+      starImage,
+      x - star.size / 2,
+      star.y - star.size / 2,
+      star.size,
+      star.size
+    );
+
+    ctx.restore();
+  });
+}
+function drawSkyStars2() {
+  if (!starImage2.complete || starImage2.naturalWidth === 0) return;
+
+  skyStars2.forEach(star => {
+    const x = star.x - starOffset;
+
+    ctx.save();
+    ctx.globalAlpha = star.alpha;
+
+  const aspect = starImage2.naturalWidth / starImage2.naturalHeight;
+const width = star.size;
+const height = star.size / aspect;
+
+ctx.drawImage(
+  starImage2,
+  x - width / 2,
+  star.y - height / 2,
+  width,
+  height
+);
+
+    ctx.restore();
+  });
+}
+function draw(){ctx.clearRect(0,0,W,H);let sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#0095FF');sky.addColorStop(.68,'#44B4FF');sky.addColorStop(1,'#89D4FF');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+
+// Надписи на небе
+skyTextItems.forEach(item => {
+  const img = item.img;
+
+  if (img.complete && img.naturalWidth > 0) {
+    const height =
+      item.width * img.naturalHeight / img.naturalWidth;
+
+    ctx.drawImage(
+      img,
+      item.x,
+      item.y,
+      item.width,
+      height
+    );
+  }
+});
+
+// Звёзды на заднем плане
+drawSkyStars();
+// Луна — медленный параллакс
+if (moon.complete && moon.naturalWidth > 0) {
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+
+  ctx.drawImage(
+    moon,
+    375 - moonOffset,
+    -150,
+    500,
+    500
+  );
+}
+// Статичный туман вдоль холмов
+if (fog.complete && fog.naturalWidth > 0) {
+  ctx.save();
+
+  ctx.globalAlpha = 0.75;
+
+  ctx.drawImage(
+    fog,
+    0,
+    105,
+    800,
+    90
+  );
+
+  ctx.restore();
+}
+// Движущиеся дальние холмы
+ctx.save();
+
+const offset = hillOffset % 800;
+
+for (let i = -1; i < 2; i++) {
+  const x = i * 800 - offset;
+
+  ctx.fillStyle = '#D5E8F5';
+  ctx.beginPath();
+
+  // Начало силуэта
+  ctx.moveTo(x, 205);
+
+  // Первый снежный холм
+  ctx.bezierCurveTo(
+    x + 55, 205,
+    x + 65, 155,
+    x + 145, 155
+  );
+
+  ctx.bezierCurveTo(
+    x + 205, 155,
+    x + 220, 195,
+    x + 275, 195
+  );
+
+  // Второй, более высокий холм
+  ctx.bezierCurveTo(
+    x + 340, 195,
+    x + 355, 110,
+    x + 440, 110
+  );
+
+  ctx.bezierCurveTo(
+    x + 505, 110,
+    x + 520, 175,
+    x + 575, 175
+  );
+
+  // Третий небольшой холм
+  ctx.bezierCurveTo(
+    x + 655, 175,
+    x + 680, 205,
+    x + 800, 205
+  );
+
+  // Нижняя часть силуэта
+  ctx.lineTo(x + 800, 320);
+  ctx.lineTo(x, 320);
+  ctx.closePath();
+  ctx.fill();
+}
+ctx.restore();
+// Деревья на холмах
+drawTrees();
+// Домики на дальних холмах
+drawHouses();
+// falling snow
+snowflakes.forEach(f=>{ctx.fillStyle='#fff';ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1});
+// Отрисовка PNG-сугробов
+obstacles.forEach(o => {
+  const img = snowImages[o.imageIndex];
+
+  if (img && img.complete && img.naturalWidth > 0) {
+    ctx.drawImage(
+      img,
+      o.x,
+      ground - o.h + 8,
+      o.w,
+      o.h
+    );
+  }
+});
+// Волнистая поверхность снега
+ctx.fillStyle = '#ffffff';
+ctx.beginPath();
+ctx.moveTo(0, ground + 8);
+
+ctx.bezierCurveTo(
+  100, ground - 5,
+  170, ground - 5,
+  250, ground + 3
+);
+
+ctx.bezierCurveTo(
+  340, ground + 10,
+  420, ground - 8,
+  520, ground
+);
+ctx.bezierCurveTo(
+  620, ground + 8,
+  700, ground - 5,
+  800, ground + 4
+);
+ctx.lineTo(800, H);
+ctx.lineTo(0, H);
+ctx.closePath();
+ctx.fill();
+;flakes.forEach(s => {
+  drawStar(s.x, s.y);
+});drawSheep()}
+function reset(){cancelAnimationFrame(raf);score=0;frame=0;speed=5;moonOffset = 0;starOffset = 0;
+skyStars = makeSkyStars();
+resetSkyTexts();
+obstacles = [];flakes=[];sheep.y=ground-sheep.h;sheep.vy=0;sheep.onGround=true;dead=false;running=true;snowflakes=makeSnow();scoreEl.textContent = 0;
+collected = 0;
+collectedEl.textContent = 0;overlay.style.display='none';loop()}
+function jump(){if(!running){if(!dead)reset();return}if(sheep.onGround){sheep.vy=-14;sheep.onGround=false}}
+function end(){running=false;dead=true;if(score>best){best=score;bestEl.textContent=best;localStorage.setItem('winter-sheep-best',best)}document.querySelector('#emoji').textContent='🐑';document.querySelector('#heading').textContent='Овечка приземлилась!';document.querySelector('#description').innerHTML=
+  'Твой результат: <b>'+score+'</b><br>'+
+  'Собрано звёздочек: <b>⭐ '+collected+'</b><br>'+
+  'Попробуем ещё раз?';;document.querySelector('#start').textContent='Играть снова';overlay.style.display='flex'}
+function loop(){if(!running)return;frame++;fpsFrames++;
+const now = performance.now();
+
+if (now - fpsLast >= 500) {
+  fps = Math.round(fpsFrames * 1000 / (now - fpsLast));
+  fpsFrames = 0;
+  fpsLast = now;
+}hillOffset += speed * 0.12;
+moonOffset += speed * 0.01;
+// Медленный параллакс звёзд
+starOffset += speed * 0.0025;
+
+// Движение надписей на небе
+skyTextItems.forEach(item => {
+  item.x -= speed * 0.025;
+});
+
+// Удаляем надписи, ушедшие за левый край
+skyTextItems = skyTextItems.filter(item => {
+  return item.x + item.width > -20;
+});
+
+// Находим самую правую надпись
+const rightmost = skyTextItems.reduce((a, b) =>
+  a.x > b.x ? a : b
+);
+
+// Добавляем новую надпись справа
+if (rightmost.x + rightmost.width < W - 120) {
+  skyTextItems.push(
+    makeSkyTextItem(W + 60 + Math.random() * 100)
+  );
+}
+
+// Новые звёзды появляются справа
+skyStars.forEach(star => {
+  if (star.x - starOffset < -star.size) {
+    star.x = starOffset + W + Math.random() * 100;
+    star.y = 12 + Math.random() * 95;
+    star.size = 2 + Math.random() * 3;
+    star.alpha = 0.55 + Math.random() * 0.45;
+  }
+});
+                speed=Math.min(10,5+score/200);sheep.vy+=.62;sheep.y+=sheep.vy;if(sheep.y>=ground-sheep.h){sheep.y=ground-sheep.h;sheep.vy=0;sheep.onGround=true}
+if (frame % 105 === 0) {
+// Случайное появление сугробов
+if (frame % 105 === 0) {
+  const availableImages = snowImages
+    .map((img, index) => ({ img, index }))
+    .filter(item => item.img.complete && item.img.naturalWidth > 0);
+
+  if (availableImages.length > 0) {
+    const randomItem = availableImages[
+      Math.floor(Math.random() * availableImages.length)
+    ];
+
+    const w = 85;
+    const h = w * randomItem.img.naturalHeight / randomItem.img.naturalWidth;
+
+    obstacles.push({
+      x: W + 20,
+      w: w,
+      h: h,
+      imageIndex: randomItem.index
+    });
+  }
+}
+}if(frame%155===0)flakes.push({x:W+20,y:ground-95-Math.random()*65});
+obstacles.forEach(o=>o.x-=speed);flakes.forEach(s=>s.x-=speed);snowflakes.forEach(f=>{f.y+=f.v;f.x+=f.drift;if(f.y>H){f.y=-5;f.x=Math.random()*W}if(f.x<0)f.x=W;if(f.x>W)f.x=0});obstacles=obstacles.filter(o=>o.x+o.w>0);flakes=flakes.filter(s=>s.x>-20);
+// Collision box focuses on the woolly body, leaving the long legs visually forgiving.
+for(const o of obstacles)if(sheep.x+sheep.w-8>o.x+5&&sheep.x+22<o.x+o.w-5&&sheep.y+sheep.h-12>ground-o.h+5){end();draw();return}
+flakes = flakes.filter(s => {
+  if (
+    Math.abs(s.x - (sheep.x + sheep.w / 2)) < 28 &&
+    Math.abs(s.y - (sheep.y + sheep.h / 2)) < 34
+  ) {
+    score += 10;
+    collected++;
+    collectedEl.textContent = collected;
+    return false;
+  }
+
+  return true;
+});if(frame%6===0)score++;scoreEl.textContent=score;draw();raf=requestAnimationFrame(loop)}
+document.querySelector('#start').addEventListener('click',reset);document.querySelector('#jump').addEventListener('click',jump);canvas.addEventListener('pointerdown',e=>{e.preventDefault();jump()});window.addEventListener('keydown',e=>{if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();jump()}});setupCanvas();
+
+window.addEventListener('resize', () => {
+  setupCanvas();
+  draw();
+});
+
+snowflakes=makeSnow();
+draw();
+})();
+</script></body></html>
